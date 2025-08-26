@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Guardianes de la Biodiversidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Selva y Cielo -->
+    <!-- Application Structure Plan: The application uses a single-page layout with a fixed top navigation bar for quick access to four key sections: 'Visión General' (introduction), 'Guía del Proyecto' (an interactive timeline), 'Opciones de Proyecto' (project choices), and 'Evaluación' (rubrics). This structure logically organizes the project information, making it easy for A2 students to navigate without feeling overwhelmed. The core interactive feature is a clickable timeline that breaks the project into clear, manageable steps. This task-oriented design enhances usability and makes the guide more engaging than a static document. -->
+    <!-- Visualization & Content Choices: Report Info: Project phases -> Goal: Organize a process -> Viz/Presentation: Interactive vertical timeline (HTML/CSS). Interaction: Clicking a step reveals its details. Justification: A timeline visually represents the project's flow, which is more intuitive for students than a simple list. Library/Method: Vanilla JS. | Report Info: Two rubrics -> Goal: Organize structured data -> Viz/Presentation: Toggled HTML tables. Interaction: Buttons show/hide the relevant rubric. Justification: Toggling prevents information overload by displaying only one rubric at a time, improving clarity. Library/Method: Vanilla JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair+Display', serif;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #10b981; /* emerald-500 */
+            border: 4px solid #a7f3d0; /* emerald-200 */
+        }
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 50%;
+            width: 2px;
+            height: 100%;
+            background-color: #10b981; /* emerald-500 */
+        }
+        .active-step {
+            background-color: #d1fae5; /* emerald-100 */
+            border-color: #10b981; /* emerald-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-bold text-xl text-emerald-800">🌿 Guardianes de la Biodiversidad</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#overview" class="text-gray-600 hover:bg-emerald-100 hover:text-emerald-800 px-3 py-2 rounded-md text-sm font-medium">Visión General</a>
+                        <a href="#guide" class="text-gray-600 hover:bg-emerald-100 hover:text-emerald-800 px-3 py-2 rounded-md text-sm font-medium">Guía del Proyecto</a>
+                        <a href="#project-options" class="text-gray-600 hover:bg-emerald-100 hover:text-emerald-800 px-3 py-2 rounded-md text-sm font-medium">Opciones de Proyecto</a>
+                        <a href="#evaluation" class="text-gray-600 hover:bg-emerald-100 hover:text-emerald-800 px-3 py-2 rounded-md text-sm font-medium">Evaluación</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <section id="overview" class="text-center mb-16 scroll-mt-16">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-emerald-800 mb-4">Proyecto: Guardianes de la Biodiversidad</h1>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600">
+                Una guía interactiva para investigar y crear una campaña de concientización sobre los ecosistemas y especies en peligro de Colombia. ¡Conviértete en un héroe del planeta!
+            </p>
+        </section>
+
+        <section id="guide" class="mb-16 scroll-mt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-emerald-800">Guía del Proyecto</h2>
+                <p class="mt-2 text-gray-600">Sigue los pasos para completar tu misión. Haz clic en cada fase para ver los detalles.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-1">
+                    <div id="timeline-nav" class="relative pl-8 border-l-2 border-emerald-500/50">
+                        <div id="step-1" class="timeline-item relative mb-8 cursor-pointer p-4 border border-transparent rounded-lg transition-all duration-300 active-step">
+                            <h3 class="font-bold text-lg text-emerald-900">Paso 1: Planificación</h3>
+                            <p class="text-sm text-gray-600">Clase 1</p>
+                        </div>
+                        <div id="step-2" class="timeline-item relative mb-8 cursor-pointer p-4 border border-transparent rounded-lg transition-all duration-300">
+                            <h3 class="font-bold text-lg text-emerald-900">Paso 2: Investigación</h3>
+                            <p class="text-sm text-gray-600">Clases 2-3</p>
+                        </div>
+                        <div id="step-3" class="timeline-item relative mb-8 cursor-pointer p-4 border border-transparent rounded-lg transition-all duration-300">
+                            <h3 class="font-bold text-lg text-emerald-900">Paso 3: Creación</h3>
+                            <p class="text-sm text-gray-600">Clases 4-6</p>
+                        </div>
+                         <div id="step-3.5" class="timeline-item relative mb-8 cursor-pointer p-4 border border-transparent rounded-lg transition-all duration-300">
+                            <h3 class="font-bold text-lg text-emerald-900">Paso 3.5: Revisión entre Pares</h3>
+                            <p class="text-sm text-gray-600">Clase 7</p>
+                        </div>
+                        <div id="step-4" class="timeline-item relative cursor-pointer p-4 border border-transparent rounded-lg transition-all duration-300">
+                            <h3 class="font-bold text-lg text-emerald-900">Paso 4: Presentación Final</h3>
+                            <p class="text-sm text-gray-600">Clases 8-9</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <div id="step-content">
+                        <!-- Content will be injected here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="project-options" class="mb-16 scroll-mt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-emerald-800">Opciones de Proyecto</h2>
+                <p class="mt-2 text-gray-600">Elige UNA de estas opciones para tu producto final.</p>
+            </div>
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <h3 class="font-bold text-xl text-emerald-700 mb-2">Opción A: Campaña Visual 🖼️</h3>
+                    <p class="text-gray-600">Diseña un póster o infografía digital con Adobe Express. Debe incluir un título impactante, imágenes, datos clave, amenazas y soluciones. El objetivo es captar la atención y educar rápidamente.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <h3 class="font-bold text-xl text-emerald-700 mb-2">Opción B: Presentación / Mini-Documental 🎤</h3>
+                    <p class="text-gray-600">Crea una presentación corta (5-7 diapositivas) o un mini-documental simple con Adobe Express o Google Slides. Debe contener información clave, muchas imágenes y un guion oral en español.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="evaluation" class="scroll-mt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-emerald-800">Evaluación</h2>
+                <p class="mt-2 text-gray-600">Consulta las rúbricas para entender cómo se evaluará tu proyecto.</p>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                <div class="flex justify-center mb-6 border-b border-gray-200">
+                    <button id="btn-rubric-teacher" class="px-4 py-2 font-semibold text-emerald-700 border-b-2 border-emerald-700">Rúbrica del Proyecto</button>
+                    <button id="btn-rubric-peer" class="px-4 py-2 font-semibold text-gray-500 border-b-2 border-transparent">Rúbrica de Revisión entre Pares</button>
+                </div>
+
+                <div id="rubric-teacher-content" class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-600">
+                        <thead class="text-xs text-emerald-800 uppercase bg-emerald-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Criterio</th>
+                                <th scope="col" class="px-6 py-3">Sobresaliente (4)</th>
+                                <th scope="col" class="px-6 py-3">Competente (3)</th>
+                                <th scope="col" class="px-6 py-3">Necesita Mejorar (2)</th>
+                                <th scope="col" class="px-6 py-3">Deficiente (1)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Contenido y Vocabulario</th>
+                                <td class="px-6 py-4">Comprensión clara y detallada. Vocabulario variado y apropiado para A2.</td>
+                                <td class="px-6 py-4">Buena comprensión. Vocabulario adecuado.</td>
+                                <td class="px-6 py-4">Comprensión superficial. Vocabulario limitado.</td>
+                                <td class="px-6 py-4">Comprensión mínima o incorrecta. Vocabulario inapropiado.</td>
+                            </tr>
+                            <tr class="bg-gray-50 border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Uso de Español (Gramática)</th>
+                                <td class="px-6 py-4">Mensaje claro y fácil de entender. Pocos errores que no afectan la comunicación.</td>
+                                <td class="px-6 py-4">Mensaje comprensible. Errores ocasionales.</td>
+                                <td class="px-6 py-4">Errores frecuentes que a veces dificultan la comprensión.</td>
+                                <td class="px-6 py-4">Errores constantes que hacen el mensaje difícil de entender.</td>
+                            </tr>
+                            <tr class="bg-white border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Creatividad y Diseño Visual</th>
+                                <td class="px-6 py-4">Proyecto muy original y atractivo. Uso excelente de herramientas.</td>
+                                <td class="px-6 py-4">Diseño creativo y uso efectivo de herramientas.</td>
+                                <td class="px-6 py-4">Diseño básico o uso limitado de herramientas.</td>
+                                <td class="px-6 py-4">Diseño poco atractivo o sin uso de herramientas.</td>
+                            </tr>
+                             <tr class="bg-gray-50 border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Producción Oral (si aplica)</th>
+                                <td class="px-6 py-4">Presentación fluida y clara. Buena pronunciación.</td>
+                                <td class="px-6 py-4">Presentación comprensible. Pronunciación adecuada.</td>
+                                <td class="px-6 py-4">Presentación vacilante o poco clara.</td>
+                                <td class="px-6 py-4">Presentación muy difícil de entender.</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Colaboración</th>
+                                <td class="px-6 py-4">Trabajo eficiente y equitativo. Todos contribuyeron activamente.</td>
+                                <td class="px-6 py-4">Buena colaboración y participación de la mayoría.</td>
+                                <td class="px-6 py-4">Dificultades para trabajar juntos. Contribución desigual.</td>
+                                <td class="px-6 py-4">Colaboración mínima o inexistente.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="rubric-peer-content" class="hidden overflow-x-auto">
+                     <h4 class="text-lg font-semibold text-emerald-800 mb-4">Guía de Revisión</h4>
+                    <ul class="list-disc list-inside space-y-2 mb-6 text-gray-600">
+                        <li><b>Contenido:</b> ¿El tema es claro? ¿La información es correcta e interesante?</li>
+                        <li><b>Uso de Español:</b> ¿El español es fácil de entender? ¿Hay errores que se puedan corregir?</li>
+                        <li><b>Diseño Visual:</b> ¿El proyecto es atractivo? ¿Las imágenes ayudan a entender el mensaje?</li>
+                        <li><b>Mensaje de Conservación:</b> ¿El proyecto me convence de que es importante proteger este lugar/animal?</li>
+                    </ul>
+                    <table class="w-full text-sm text-left text-gray-600">
+                        <thead class="text-xs text-emerald-800 uppercase bg-emerald-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Criterio</th>
+                                <th scope="col" class="px-6 py-3">Excelente (4)</th>
+                                <th scope="col" class="px-6 py-3">Bueno (3)</th>
+                                <th scope="col" class="px-6 py-3">Suficiente (2)</th>
+                                <th scope="col" class="px-6 py-3">Necesita Mejorar (1)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Contenido y Claridad</th>
+                                <td class="px-6 py-4">El tema y la información son muy claros e interesantes.</td>
+                                <td class="px-6 py-4">El tema y la información son claros.</td>
+                                <td class="px-6 py-4">El tema es un poco confuso o falta información.</td>
+                                <td class="px-6 py-4">El tema es difícil de entender o la información es incorrecta.</td>
+                            </tr>
+                            <tr class="bg-gray-50 border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Uso de Español</th>
+                                <td class="px-6 py-4">El español es muy claro, casi sin errores.</td>
+                                <td class="px-6 py-4">Hay pocos errores que no confunden.</td>
+                                <td class="px-6 py-4">Hay errores que a veces confunden.</td>
+                                <td class="px-6 py-4">Muchos errores que hacen el mensaje difícil de entender.</td>
+                            </tr>
+                            <tr class="bg-white border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Creatividad y Diseño Visual</th>
+                                <td class="px-6 py-4">El diseño es muy original y atractivo.</td>
+                                <td class="px-6 py-4">El diseño es atractivo y las imágenes son buenas.</td>
+                                <td class="px-6 py-4">El diseño es un poco simple.</td>
+                                <td class="px-6 py-4">El diseño es básico o poco atractivo.</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Mensaje de Conservación</th>
+                                <td class="px-6 py-4">El mensaje es muy claro, convincente y me anima a ayudar.</td>
+                                <td class="px-6 py-4">El mensaje es claro y me hace pensar.</td>
+                                <td class="px-6 py-4">El mensaje no es muy claro o podría ser más fuerte.</td>
+                                <td class="px-6 py-4">El mensaje es débil o no se entiende.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200">
+        <div class="max-w-6xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; 2025 Proyecto Guardianes de la Biodiversidad. Una herramienta para la clase de español.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = {
+                'step-1': {
+                    title: 'Paso 1: Introducción y Planificación',
+                    content: `
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4">Introducción y Planificación (Clase 1)</h3>
+                        <p class="mb-4 text-gray-600">En esta primera fase, se introduce el proyecto y se sientan las bases para el trabajo en equipo.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Presentación del Proyecto:</strong> Se muestran imágenes de ecosistemas y especies de Colombia para inspirar a los estudiantes.</li>
+                            <li><strong>Formación de Grupos:</strong> Los estudiantes forman equipos de 3-4 personas.</li>
+                            <li><strong>Selección del Tema:</strong> Cada grupo elige un ecosistema (Amazonas, Andes, etc.) o una especie en peligro (jaguar, cóndor, etc.).</li>
+                            <li><strong>Asignación de Roles:</strong> Cada grupo asigna roles como Investigador, Diseñador, Escritor y Presentador.</li>
+                        </ul>
+                    `
+                },
+                'step-2': {
+                    title: 'Paso 2: Fase de Investigación',
+                    content: `
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4">Fase de Investigación (Clases 2-3)</h3>
+                        <p class="mb-4 text-gray-600">Es hora de explorar la riqueza natural de Colombia y recopilar la información necesaria.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Características:</strong> ¿Qué hace especial a este ecosistema o especie?</li>
+                            <li><strong>Importancia:</strong> ¿Por qué es importante para Colombia y el mundo?</li>
+                            <li><strong>Amenazas:</strong> ¿Qué peligros enfrenta (deforestación, contaminación)?</li>
+                            <li><strong>Soluciones:</strong> ¿Qué se puede hacer para protegerlo?</li>
+                            <li><strong>Toma de Notas:</strong> Es crucial tomar notas en español con vocabulario clave sobre naturaleza y conservación.</li>
+                        </ul>
+                    `
+                },
+                'step-3': {
+                    title: 'Paso 3: Fase de Creación',
+                    content: `
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4">Fase de Creación (Clases 4-6)</h3>
+                        <p class="mb-4 text-gray-600">Aquí es donde las ideas cobran vida a través del diseño y la redacción en español.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Elegir Producto:</strong> El grupo decide si hará un póster/infografía o una presentación/mini-documental.</li>
+                            <li><strong>Diseño Visual:</strong> Usar Adobe Express o Google Slides para crear los materiales visuales.</li>
+                            <li><strong>Creación de Textos:</strong> Redactar en español toda la información. Se anima a usar frases como "Me preocupa que...", "Es necesario que..." para expresar ideas de conservación.</li>
+                        </ul>
+                    `
+                },
+                'step-3.5': {
+                    title: 'Paso 3.5: Revisión entre Pares',
+                    content: `
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4">Revisión entre Pares (Clase 7)</h3>
+                        <p class="mb-4 text-gray-600">Una fase clave para mejorar el trabajo con la ayuda de los compañeros.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Intercambio de Borradores:</strong> Los grupos intercambian sus proyectos para recibir comentarios.</li>
+                            <li><strong>Retroalimentación Constructiva:</strong> Usando la guía y la rúbrica de revisión, los estudiantes ofrecen sugerencias para mejorar.</li>
+                            <li><strong>Mejora del Proyecto:</strong> Los grupos usan los comentarios para pulir su trabajo antes de la presentación final.</li>
+                        </ul>
+                    `
+                },
+                'step-4': {
+                    title: 'Paso 4: Presentación y Exhibición Final',
+                    content: `
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4">Presentación y Exhibición (Clases 8-9)</h3>
+                        <p class="mb-4 text-gray-600">¡El gran momento! Es hora de compartir el trabajo final y celebrar el aprendizaje.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Preparación:</strong> Tener listos los pósteres o las presentaciones.</li>
+                            <li><strong>Presentación Oral:</strong> Cada grupo presenta su campaña a la clase en español.</li>
+                            <li><strong>Interacción:</strong> La clase participa como "público", haciendo preguntas sencillas en español.</li>
+                        </ul>
+                    `
+                }
+            };
+
+            const timelineNav = document.getElementById('timeline-nav');
+            const stepContentContainer = document.getElementById('step-content');
+
+            function updateContent(stepId) {
+                const stepData = steps[stepId];
+                if (stepData) {
+                    stepContentContainer.innerHTML = stepData.content;
+                }
+                
+                Array.from(timelineNav.children).forEach(child => {
+                    child.classList.remove('active-step');
+                });
+                document.getElementById(stepId).classList.add('active-step');
+            }
+
+            timelineNav.addEventListener('click', function(e) {
+                const targetStep = e.target.closest('.timeline-item');
+                if (targetStep) {
+                    updateContent(targetStep.id);
+                }
+            });
+
+            updateContent('step-1');
+
+            const btnTeacher = document.getElementById('btn-rubric-teacher');
+            const btnPeer = document.getElementById('btn-rubric-peer');
+            const contentTeacher = document.getElementById('rubric-teacher-content');
+            const contentPeer = document.getElementById('rubric-peer-content');
+
+            btnTeacher.addEventListener('click', () => {
+                contentTeacher.classList.remove('hidden');
+                contentPeer.classList.add('hidden');
+                btnTeacher.classList.add('text-emerald-700', 'border-emerald-700');
+                btnTeacher.classList.remove('text-gray-500', 'border-transparent');
+                btnPeer.classList.add('text-gray-500', 'border-transparent');
+                btnPeer.classList.remove('text-emerald-700', 'border-emerald-700');
+            });
+
+            btnPeer.addEventListener('click', () => {
+                contentPeer.classList.remove('hidden');
+                contentTeacher.classList.add('hidden');
+                btnPeer.classList.add('text-emerald-700', 'border-emerald-700');
+                btnPeer.classList.remove('text-gray-500', 'border-transparent');
+                btnTeacher.classList.add('text-gray-500', 'border-transparent');
+                btnTeacher.classList.remove('text-emerald-700', 'border-emerald-700');
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
